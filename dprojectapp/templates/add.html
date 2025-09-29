@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>New Customer Form</title>
+</head>
+<body>
+<h1>Add Customer</h1>
+
+<form action="addrecord/" method="post">
+{% csrf_token %}
+First Name:<br>
+<input name="first">
+<br><br>
+Last Name:<br>
+<input name="last">
+<br><br>
+Middle Intial:<br>
+<input name="middle">
+<br><br>
+Email:<br>
+<input name="email">
+<br><br>
+Phone:<br>
+<input name="phone">
+<br><br>
+Avatar URL:<br>
+<input name="avatar">
+<br><br>
+<input type="submit" value="Submit">
+</form>
+</body>
+</html>
+    <style>
+        /* External background image: replace the URL below with your preferred image URL */
+        body {
+            background-image: url('https://img.freepik.com/free-photo/bamboo-texture_1136-248.jpg?semt=ais_hybrid&w=740&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center center;
+        }
+    </style>

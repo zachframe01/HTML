@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lazy Panda</title>
+    <style>
+        /* External background image: replace the URL below with your preferred image URL */
+        body {
+            background-image: url('https://img.freepik.com/free-photo/bamboo-texture_1136-248.jpg?semt=ais_hybrid&w=740&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center center;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="http://127.0.0.1:8000/">PandaShop</a>
+    </div>
+</nav>
+
+<nav class="navbar bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="http://127.0.0.1:8000/customer">Customers List</a>
+    </div>
+</nav>
+
+<!--
+<nav class="navbar bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="http://127.0.0.1:8000/dprojectapp/update">Update Customer Info</a>
+    </div>
+</nav>
+-->
+<nav class="navbar bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="http://127.0.0.1:8000/add">New Customer</a>
+    </div>
+</nav>
+<div class="container"></div>
+    {% block content %}
+    {% endblock %}
+</div>
+</div>
+</body>
+</html>
