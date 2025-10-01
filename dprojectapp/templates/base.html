@@ -11,33 +11,42 @@
             background-size: cover;
             background-attachment: fixed;
             background-position: center center;
+            /* reserve space for the fixed top tabs */
+            padding-top: 72px;
+        }
+        /* Top tab bar (evenly spaced tabs across the full width) */
+        .top-tabs{
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+        .top-tabs .tab{
+            color: #ffffff;
+            text-decoration: none;
+            padding: 10px 22px;
+            font-weight: 600;
+            border-radius: 6px 6px 0 0;
+            transition: background .15s ease, color .15s ease;
+        }
+        .top-tabs .tab:hover{
+            background: rgba(255,255,255,0.08);
         }
     </style>
 </head>
 <body>
-<nav class="navbar bg-light">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="http://127.0.0.1:8000/">PandaShop</a>
-    </div>
-</nav>
-
-<nav class="navbar bg-light">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="http://127.0.0.1:8000/customer">Customers List</a>
-    </div>
-</nav>
-
-<!--
-<nav class="navbar bg-light">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="http://127.0.0.1:8000/dprojectapp/update">Update Customer Info</a>
-    </div>
-</nav>
--->
-<nav class="navbar bg-light">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="http://127.0.0.1:8000/add">New Customer</a>
-    </div>
+<nav class="top-tabs" role="navigation" aria-label="Top tabs">
+    <a class="tab" href="http://127.0.0.1:8000/">PandaShop</a>
+    <a class="tab" href="http://127.0.0.1:8000/customer">Customers List</a>
+    <a class="tab" href="http://127.0.0.1:8000/add">New Customer</a>
 </nav>
 <div class="container"></div>
     {% block content %}

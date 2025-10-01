@@ -1,42 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>New Customer Form</title>
-</head>
-<body>
-<h1>Add Customer</h1>
+{% extends 'base.html' %}
+{% block content %}
 
-<form action="addrecord/" method="post">
-{% csrf_token %}
-First Name:<br>
-<input name="first">
-<br><br>
-Last Name:<br>
-<input name="last">
-<br><br>
-Middle Intial:<br>
-<input name="middle">
-<br><br>
-Email:<br>
-<input name="email">
-<br><br>
-Phone:<br>
-<input name="phone">
-<br><br>
-Avatar URL:<br>
-<input name="avatar">
-<br><br>
-<input type="submit" value="Submit">
-</form>
-</body>
-</html>
-    <style>
-        /* External background image: replace the URL below with your preferred image URL */
-        body {
-            background-image: url('https://img.freepik.com/free-photo/bamboo-texture_1136-248.jpg?semt=ais_hybrid&w=740&q=80');
-            background-size: cover;
-            background-attachment: fixed;
-            background-position: center center;
-        }
-    </style>
+<style>
+    /* Centered card form to match product cards */
+    .form-wrapper{
+        display:flex;
+        justify-content:center;
+        align-items:flex-start;
+        padding: 40px 0;
+    }
+    .customer-card{
+        background: rgba(220,233,173,0.96);
+        border: 8px solid rgba(0,0,0,0.7);
+        padding: 28px;
+        width: 480px;
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .customer-card h1{ margin-top:0; margin-bottom:18px; }
+    .customer-card label{ display:block; font-weight:600; margin-top:10px; }
+    .customer-card input[type="text"], .customer-card input[type="email"], .customer-card input[type="tel"]{
+        width:100%; padding:8px 10px; margin-top:6px; border-radius:4px; border:1px solid #999;
+        box-sizing:border-box;
+    }
+    .customer-card input[type="submit"]{
+        margin-top:16px; padding:10px 16px; background:#3b7c6b; color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:700;
+    }
+</style>
+
+<div class="form-wrapper">
+    <div class="customer-card">
+        <h1>Add Customer</h1>
+        <form action="addrecord/" method="post">
+            {% csrf_token %}
+            <label for="first">First Name:</label>
+            <input id="first" name="first" type="text">
+
+            <label for="last">Last Name:</label>
+            <input id="last" name="last" type="text">
+
+            <label for="middle">Middle Initial:</label>
+            <input id="middle" name="middle" type="text">
+
+            <label for="email">Email:</label>
+            <input id="email" name="email" type="email">
+
+            <label for="phone">Phone:</label>
+            <input id="phone" name="phone" type="tel">
+
+            <label for="avatar">Avatar URL:</label>
+            <input id="avatar" name="avatar" type="text">
+
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+</div>
+
+{% endblock %}

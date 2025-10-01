@@ -5,38 +5,105 @@
     <title>Title</title>
 </head>
 <body>
-<h1>Update member</h1>
 
-<form action="updaterecord/{{ mycustomer.id }}" method="post">
-{% csrf_token %}
-First Name:<br>
-<input name="first" value="{{ mycustomer.fname }}">
-<br><br>
-Last Name:<br>
-<input name="last" value="{{ mycustomer.lname }}">
-<br><br>
-Middle Initial:<br>
-<input name="middle" value="{{ mycustomer.mi }}">
-<br><br>
-Email:<br>
-<input name="email" value="{{ mycustomer.email }}">
-<br><br>
-Phone:<br>
-<input name="phone" value="{{ mycustomer.phone }}">
-<br><br>
-Avatar URL:<br>
-<input name="avatar" value="{{ mycustomer.avatar_url }}">
-<br><br>
-<input type="submit" value="Submit">
-</form>
+<style>
+    /* Minimal red card wrapper to improve readability */
+        .update-wrapper{ display:flex; justify-content:flex-start; padding:18px 0 0 18px; }
+        .update-card{
+        background: #8b1d1d; /* deep red */
+        color: #fff;
+        width: 520px;
+        padding: 22px;
+        border-radius: 8px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .update-card label{ display:block; margin-top:10px; font-weight:600; }
+    .update-card input[type="text"], .update-card input[type="email"], .update-card input[type="tel"]{
+        width:100%; padding:8px 10px; margin-top:6px; border-radius:4px; border:1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color:#fff;
+    }
+    .update-card input[type="submit"]{ margin-top:14px; padding:8px 12px; background:#4b0202; color:#fff; border:none; border-radius:6px; cursor:pointer; }
+    .update-title{ margin:0 0 10px 0; color:#fff; font-size:1.6rem; }
+</style>
+
+<div class="update-wrapper">
+    <div class="update-card">
+        <h1 class="update-title">Update member</h1>
+        <form action="updaterecord/{{ mycustomer.id }}" method="post">
+            {% csrf_token %}
+            <label for="first">First Name:</label>
+            <input id="first" name="first" type="text" value="{{ mycustomer.fname }}">
+
+            <label for="last">Last Name:</label>
+            <input id="last" name="last" type="text" value="{{ mycustomer.lname }}">
+
+            <label for="middle">Middle Initial:</label>
+            <input id="middle" name="middle" type="text" value="{{ mycustomer.mi }}">
+
+            <label for="email">Email:</label>
+            <input id="email" name="email" type="email" value="{{ mycustomer.email }}">
+
+            <label for="phone">Phone:</label>
+            <input id="phone" name="phone" type="tel" value="{{ mycustomer.phone }}">
+
+            <label for="avatar">Avatar URL:</label>
+            <input id="avatar" name="avatar" type="text" value="{{ mycustomer.avatar_url }}">
+
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+</div>
 </body>
 </html>
     <style>
         /* External background image: replace the URL below with your preferred image URL */
         body {
-            background-image: url('https://img.freepik.com/free-photo/bamboo-texture_1136-248.jpg?semt=ais_hybrid&w=740&q=80');
+            background-image: url('https://cloudfront-us-east-1.images.arcpublishing.com/cmg/Z6KSI3QVFBC27BH2EV2NSUYU4I.jpg');
             background-size: cover;
             background-attachment: fixed;
             background-position: center center;
         }
     </style>
+
+<!-- Floating speech bubble that looks like the panda is asking for extra credit -->
+<!--
+    Quick tip: Change the `.speech-bubble` position by editing the `top` and `left` values below.
+    - `top` moves the box up/down (percent or px). Example: `top: 60%;` or `top: 320px;`.
+    - `left` moves the box left/right. Example: `left: 40%;` or `left: 480px;`.
+    Mobile note: Edit the value in the `@media(max-width:900px)` block to adjust small-screen placement.
+    Use your browser dev tools to try values live before saving the file.
+-->
+<style>
+    .speech-bubble{
+        /* To move the bubble, edit these two values: `top` and `left`. */
+        position: fixed;
+        top: 65%; /* e.g. try 60% or 320px */
+        left: 50%; /* e.g. try 40% or 480px */
+        width: 300px;
+        background: rgba(255,255,255,0.95);
+        color: #111;
+        padding: 14px 18px;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+        font-weight:600;
+        font-size:1rem;
+        z-index: 1200;
+    }
+    .speech-bubble:after{
+        content: '';
+        position: absolute;
+        left: -18px;
+        top: 18px;
+        width: 0; height: 0;
+        border-right: 18px solid rgba(255,255,255,0.95);
+        border-top: 12px solid transparent;
+        border-bottom: 12px solid transparent;
+    }
+        @media(max-width:900px){
+            .speech-bubble{ left: 6%; top: 72%; width: 86%; }
+        .speech-bubble:after{ left: 12px; }
+    }
+</style>
+
+<div class="speech-bubble" role="note" aria-label="speech bubble">
+    Excuse me — extra credit, please?
+</div>
